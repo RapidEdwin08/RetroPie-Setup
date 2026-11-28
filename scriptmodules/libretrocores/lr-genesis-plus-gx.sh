@@ -22,14 +22,14 @@ function _get_commit_lr-genesis-plus-gx() {
     local branch_commit="$(git ls-remote https://github.com/libretro/Genesis-Plus-GX.git $branch_tag HEAD | grep $branch_tag  | tail -1 | awk '{ print $1}' | cut -c -8)"
 
     #echo ee71e47c; #20260331 add linux-aarch64 build (#401)
-    #echo b9c23164; #20261109 libretro: define ALIGN_LONG for 32-bit ARM unix builds (#415)
     #echo 4fd32efe; #20261120 Fetch translations & Recreate libretro_core_options_intl.h
+    #echo 51348f65; #20261125 libretro: fix shared specs included twice (#422)
     echo $branch_commit
 }
 
 function sources_lr-genesis-plus-gx() {
     gitPullOrClone
-    if [[ "$(_get_commit_lr-genesis-plus-gx)" == "4fd32efe" ]]; then # Only applied to Tested Commits
+    if [[ "$(_get_commit_lr-genesis-plus-gx)" == "51348f65" ]]; then # Only applied to Tested Commits
         ##applyPatch "$md_data/death_and_lead_ee71e47c.diff" # 033df9b7 ### Now Included since 173bf8af ###
         applyPatch "$md_data/yx5200_musicpath_173bf8af.diff" # musicpath [rompath/rombasename] for HW_YX5200
     fi
