@@ -32,14 +32,14 @@ function depends_armsx2() {
 }
 
 function install_bin_armsx2() {
-    local stableVER=2.9.7
-    local stableDATE='2026-11-25T19:18:28+00:00'
-    local commitSTABLE=d4fe08faebcb977da891b20477a3f8b7eb9ee531
+    local stableVER=3.0.1
+    local stableDATE='2026-12-01T11:42:28+00:00'
+    local commitSTABLE=b97f4f1e499da20c6a4e979a9340c26929ea7685
     local armsx2APP=ARMSX2-$stableVER-Linux-arm64.AppImage
 
     # Nightly (SDL/KMS)
-    local nightlyDATE=20261128
-    local commitNIGHTLY=c727c2d13c973a8144cf5abfb553b060d0c90d01
+    local nightlyDATE=20261202
+    local commitNIGHTLY=b97f4f1e499da20c6a4e979a9340c26929ea7685
     local nightlyNUM=$(echo $commitNIGHTLY | cut -c1-10)
     local armsx2SDLdir="armsx2-linux-arm64-sdl-sha[$nightlyNUM]"
 
