@@ -101,6 +101,10 @@ function configure_tmnt-port() {
         chown $__user:$__user "$config"
     fi
 
+    rm -f "$md_inst/bin/TMNT Anbernic"
+    rm -f "$md_inst/bin/TMNT APK"
+    rm -f "$md_inst/bin/TMNT NSP"
+
     [[ "$md_mode" == "remove" ]] && remove_tmnt-port
     [[ "$md_mode" == "remove" ]] && return
     [[ "$md_mode" == "install" ]] && game_data_tmnt-port
