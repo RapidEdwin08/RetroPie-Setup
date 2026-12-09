@@ -71,7 +71,7 @@ function install_scummvm() {
 
 function game_data_scummvm() {
     # Full Throttle Demo
-    if [[ ! -f "$romdir/scummvm/FullThrottle.svm/monster.sou" ]] && [[ ! -f "$romdir/scummvm/FullThrottle.svm/MONSTER.SOU" ]]; then
+    if [[ ! -d "$romdir/scummvm/FullThrottle.svm" ]] && [[ ! -d "$romdir/scummvm/Full Throttle (CD DOS).svm" ]]; then
         if [[ -f "$romdir/scummvm/FullThrottle.svm" ]]; then mv "$romdir/scummvm/FullThrottle.svm" "$romdir/scummvm/FullThrottle.svm.bak"; fi
         if [[ -d "$romdir/scummvm/FullThrottle.svm" ]]; then mv "$romdir/scummvm/FullThrottle.svm" "$romdir/scummvm/FullThrottle.BAK"; fi
         downloadAndExtract "https://archive.org/download/FullThrottleDemo/ftdemo.zip" "$romdir/scummvm"
