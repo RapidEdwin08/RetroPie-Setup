@@ -31,8 +31,17 @@ function build_lr-scummvm() {
     isPlatform "gles" && gl_platform=OPENGLES2
     cd backends/platform/libretro
     make clean
-    make USE_MT32EMU=1 FORCE_${gl_platform}=1
-    make datafiles
+    # https://retropie.org.uk/forum/topic/37601/lr-scummvm-exp-issue-on-rpi5-and-proposed-solution
+    if isPlatform "aarch64"; then
+        make USE_MT32EMU=1 FORCE_${gl_platform}=1\
+            --eval='%.o: override CFLAGS += -O1' \
+            --eval='%.o: override CXXFLAGS += -O1' \
+            DEBUG=0 HIDE=
+        make datafiles
+    else
+        make USE_MT32EMU=1 FORCE_${gl_platform}=1
+        make datafiles
+    fi
     md_ret_require="$md_build/backends/platform/libretro/scummvm_libretro.so"
 }
 
