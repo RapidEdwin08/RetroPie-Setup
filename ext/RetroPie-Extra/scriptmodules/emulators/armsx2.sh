@@ -38,8 +38,8 @@ function install_bin_armsx2() {
     local armsx2APP=ARMSX2-$stableVER-Linux-arm64.AppImage
 
     # Nightly (SDL/KMS)
-    local nightlyDATE=20261208
-    local commitNIGHTLY=fbecbf74de3d52caf1224b9bc3bbda25ae6d45a7
+    local nightlyDATE=20261210
+    local commitNIGHTLY=0a9a34bac53742fb165e7ac195b405614cdca51a
     local nightlyNUM=$(echo $commitNIGHTLY | cut -c1-10)
     local armsx2SDLdir="armsx2-linux-arm64-sdl-sha[$nightlyNUM]"
 
