@@ -18,7 +18,10 @@ rp_module_section="opt"
 rp_module_flags=""
 
 function _get_release_ppsspp() {
-    local tagged_version="v1.20.4"
+    local tagged_version="v2.0"
+    # v2.0 requires SDL3 available in Debian 13 / Ubuntu 25.04
+    if [[ "$__os_debian_ver" -le 12 ]]; then tagged_version="v1.20.4"; fi
+    if [[ -n "$__os_ubuntu_ver" ]] && compareVersions "$__os_ubuntu_ver" lt 25.04; then tagged_version="v1.20.4"; fi
     # buster and older can't compile recent PPSSPP
     if [[ "$__os_debian_ver" -lt 11 ]]; then
         #  the V3D Mesa driver before 21.x has issues with v1.14 and later
@@ -33,7 +36,8 @@ function _get_release_ppsspp() {
 
 function depends_ppsspp() {
     local depends=(cmake libsnappy-dev libbz2-dev libzip-dev zlib1g-dev libminiupnpc-dev)
-    [[ $md_id != "lr-ppsspp" ]] && depends+=(libsdl2-dev libsdl2-ttf-dev)
+    if [[ $md_id != "lr-ppsspp" ]] && [[ ! "$(_get_release_ppsspp)" == "v2."* ]]; then depends+=(libsdl2-dev libsdl2-ttf-dev); fi
+    if [[ $md_id != "lr-ppsspp" ]] && [[ "$(_get_release_ppsspp)" == "v2."* ]]; then depends+=(libsdl3-dev libsdl3-ttf-dev); fi
     [[ $md_id != "lr-ppsspp" ]] && isPlatform "x11" && depends+=(libx11-dev wayland-protocols libwayland-dev)
     [[ "$__os_debian_ver" -ge 12 ]] && depends+=(libfontconfig-dev libbrotli-dev libzstd-dev)
     isPlatform "x86" && depends+=(nasm)
